@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김동우 | 소프트웨어 개발자</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a192f;
+            --light-navy: #112240;
+            --lightest-navy: #233554;
+            --navy-shadow: rgba(2, 12, 27, 0.7);
+            --dark-slate: #495670;
+            --slate: #8892b0;
+            --light-slate: #a8b2d1;
+            --lightest-slate: #ccd6f6;
+            --white: #e6f1ff;
+            --green: #64ffda;
+            --green-tint: rgba(100, 255, 218, 0.1);
+            --font-sans: 'Inter', 'Calibre', 'Inter', 'San Francisco', 'SF Pro Text', -apple-system, system-ui, sans-serif;
+            --fz-xxs: 12px;
+            --fz-xs: 13px;
+            --fz-sm: 14px;
+            --fz-md: 16px;
+            --fz-lg: 18px;
+            --fz-xl: 20px;
+            --fz-xxl: 22px;
+            --fz-heading: 32px;
+            --border-radius: 4px;
+            --nav-height: 100px;
+            --nav-scroll-height: 70px;
+            --tab-height: 42px;
+            --tab-width: 120px;
+            --easing: cubic-bezier(0.645, 0.045, 0.355, 1);
+            --transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            font-size: var(--fz-md);
+            line-height: 1.3;
+            color: var(--slate);
+            background-color: var(--navy);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Side Navigation */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            z-index: 11;
+            padding: 0px 50px;
+            width: 100%;
+            height: var(--nav-height);
+            background-color: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            filter: none !important;
+            pointer-events: auto !important;
+            user-select: auto !important;
+        }
+
+        .nav.scrolled {
+            height: var(--nav-scroll-height);
+            box-shadow: 0 10px 30px -10px var(--navy-shadow);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            color: var(--green);
+            width: 42px;
+            height: 42px;
+            font-size: var(--fz-xxl);
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .nav-logo:hover {
+            color: var(--green);
+            transform: translateY(-3px);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 10px;
+        }
+
+        .nav-link {
+            color: var(--lightest-slate);
+            font-size: var(--fz-sm);
+            font-weight: 500;
+            text-decoration: none;
+            padding: 10px;
+            transition: var(--transition);
+            counter-increment: item 1;
+            position: relative;
+        }
+
+        .nav-link::before {
+            content: '0' counter(item) '.';
+            margin-right: 5px;
+            color: var(--green);
+            font-size: var(--fz-xs);
+            text-align: right;
+        }
+
+        .nav-link:hover {
+            color: var(--green);
+        }
+
+        .nav-link.active {
+            color: var(--green);
+        }
+
+        .nav-resume {
+            color: var(--green);
+            background-color: transparent;
+            border: 1px solid var(--green);
+            border-radius: var(--border-radius);
+            padding: 0.75rem 1rem;
+            font-size: var(--fz-xs);
+            font-family: var(--font-sans);
+            line-height: 1;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-left: 15px;
+        }
+
+        .nav-resume:hover {
+            background-color: var(--green-tint);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin: 0 auto;
+            width: 100%;
+            max-width: 1600px;
+            counter-reset: section;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            flex-direction: column;
+            min-height: 100vh;
+            height: 100vh;
+            padding: 0;
+            margin: 0 auto;
+            max-width: 1000px;
+        }
+
+        .hero-content {
+            padding: 0px 150px;
+        }
+
+        .hero-greeting {
+            color: var(--green);
+            font-family: var(--font-sans);
+            font-size: clamp(var(--fz-md), 5vw, var(--fz-xl));
+            font-weight: 400;
+            margin: 0 0 30px 4px;
+        }
+
+        .hero-name {
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 600;
+            color: var(--lightest-slate);
+            line-height: 1.1;
+            margin: 0;
+        }
+
+        .hero-big-heading {
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 600;
+            color: var(--slate);
+            line-height: 1.1;
+            margin: 10px 0;
+        }
+
+        .hero-description {
+            margin-top: 20px;
+            max-width: 540px;
+        }
+
+        .hero-description p {
+            color: var(--slate);
+            font-size: var(--fz-xl);
+            line-height: 1.5;
+        }
+
+        .hero-button {
+            color: var(--green);
+            background-color: transparent;
+            border: 1px solid var(--green);
+            border-radius: var(--border-radius);
+            padding: 1.25rem 1.75rem;
+            font-size: var(--fz-sm);
+            font-family: var(--font-sans);
+            line-height: 1;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 50px;
+            display: inline-block;
+        }
+
+        .hero-button:hover {
+            background-color: var(--green-tint);
+            transform: translateY(-3px);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 100px 0;
+            margin: 0 auto;
+            max-width: 1000px;
+            counter-increment: section;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin: 10px 0 40px;
+            width: 100%;
+            font-size: clamp(26px, 5vw, var(--fz-heading));
+            white-space: nowrap;
+        }
+
+        .section-header::before {
+            position: relative;
+            counter-increment: section;
+            content: '0' counter(section) '.';
+            margin-right: 10px;
+            color: var(--green);
+            font-family: var(--font-sans);
+            font-size: clamp(var(--fz-md), 3vw, var(--fz-xl));
+            font-weight: 400;
+        }
+
+        .section-header::after {
+            content: '';
+            display: block;
+            position: relative;
+            width: 300px;
+            height: 1px;
+            margin-left: 20px;
+            background-color: var(--lightest-navy);
+        }
+
+        .section-title {
+            font-size: clamp(26px, 5vw, var(--fz-heading));
+            font-weight: 600;
+            color: var(--lightest-slate);
+            line-height: 1.1;
+        }
+
+        .section-content {
+            padding: 0px 150px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 50px;
+        }
+
+        .about-text {
+            color: var(--slate);
+            font-size: var(--fz-lg);
+            line-height: 1.7;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+        }
+
+        .about-text a {
+            color: var(--green);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .about-text a::after {
+            content: '';
+            position: absolute;
+            width: 0px;
+            height: 0.1em;
+            bottom: 0.1em;
+            background-color: var(--green);
+            transition: var(--transition);
+            opacity: 0.5;
+        }
+
+        .about-text a:hover::after {
+            width: 100%;
+            opacity: 1;
+        }
+
+        .skills-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(140px, 200px));
+            gap: 0px 10px;
+            padding: 0px;
+            margin: 20px 0px 0px;
+            overflow: hidden;
+            list-style: none;
+        }
+
+        .skills-list li {
+            position: relative;
+            padding-left: 20px;
+            font-size: var(--fz-sm);
+            color: var(--slate);
+            margin-bottom: 10px;
+        }
+
+        .skills-list li::before {
+            content: '▹';
+            position: absolute;
+            left: 0px;
+            color: var(--green);
+            font-size: var(--fz-sm);
+            line-height: 12px;
+        }
+
+        /* Experience Section */
+        .experience-tabs {
+            display: flex;
+            align-items: flex-start;
+            position: relative;
+            margin-bottom: 30px;
+            list-style: none;
+            overflow-x: auto;
+        }
+
+        .experience-tab-button {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: var(--tab-height);
+            padding: 0px 20px 2px;
+            border-left: 2px solid var(--lightest-navy);
+            background-color: transparent;
+            color: var(--slate);
+            font-family: var(--font-sans);
+            font-size: var(--fz-xs);
+            text-align: left;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .experience-tab-button:hover,
+        .experience-tab-button.active {
+            background-color: var(--light-navy);
+            color: var(--green);
+            border-left: 2px solid var(--green);
+        }
+
+        .experience-panel {
+            width: 100%;
+            height: auto;
+            padding: 10px 5px;
+        }
+
+        .experience-panel.active {
+            display: block;
+        }
+
+        .experience-title {
+            font-size: var(--fz-xxl);
+            font-weight: 500;
+            margin-bottom: 2px;
+            color: var(--lightest-slate);
+        }
+
+        .experience-company {
+            color: var(--green);
+            font-family: var(--font-sans);
+            font-size: var(--fz-md);
+            font-weight: 500;
+        }
+
+        .experience-range {
+            margin-bottom: 25px;
+            color: var(--light-slate);
+            font-family: var(--font-sans);
+            font-size: var(--fz-sm);
+        }
+
+        .experience-description {
+            color: var(--slate);
+            font-size: var(--fz-md);
+            line-height: 1.7;
+        }
+
+        .experience-description ul {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        .experience-description li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 10px;
+        }
+
+        .experience-description li::before {
+            content: '▹';
+            position: absolute;
+            left: 0px;
+            color: var(--green);
+            font-size: var(--fz-sm);
+            line-height: 20px;
+        }
+
+        .experience-tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+            margin: 25px 0px 10px;
+            padding: 0px;
+            list-style: none;
+        }
+
+        .experience-tech-list li {
+            margin-right: 15px;
+            margin-bottom: 7px;
+            color: var(--slate);
+            font-family: var(--font-sans);
+            font-size: var(--fz-xs);
+            white-space: nowrap;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            position: relative;
+            margin-top: 50px;
+        }
+
+        .project-card {
+            position: relative;
+            cursor: default;
+            transition: var(--transition);
+        }
+
+        .project-inner {
+            box-shadow: 0 10px 30px -15px var(--navy-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            height: 100%;
+            padding: 2rem 1.75rem;
+            border-radius: var(--border-radius);
+            background-color: var(--light-navy);
+            border: 1px solid transparent;
+        }
+
+        .project-inner:hover {
+            transform: translateY(-5px);
+            border-color: var(--green);
+            box-shadow: 0 20px 30px -15px var(--navy-shadow);
+        }
+
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 35px;
+        }
+
+        .project-folder {
+            color: var(--green);
+            width: 40px;
+            height: 40px;
+        }
+
+        .project-links {
+            display: flex;
+            align-items: center;
+            margin-right: -10px;
+            color: var(--light-slate);
+        }
+
+        .project-link {
+            padding: 5px 7px;
+            color: var(--light-slate);
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            color: var(--green);
+            transform: translateY(-3px);
+        }
+
+        .project-title {
+            margin: 0px 0px 10px;
+            color: var(--lightest-slate);
+            font-size: var(--fz-xxl);
+        }
+
+        .project-description {
+            color: var(--slate);
+            font-size: var(--fz-md);
+            line-height: 1.7;
+        }
+
+        .project-tech-list {
+            display: flex;
+            align-items: flex-end;
+            flex-grow: 1;
+            flex-wrap: wrap;
+            padding: 0px;
+            margin: 20px 0px 0px;
+            list-style: none;
+        }
+
+        .project-tech-list li {
+            font-family: var(--font-sans);
+            font-size: var(--fz-xs);
+            line-height: 1.75;
+            margin-right: 15px;
+            color: var(--slate);
+        }
+
+        /* Contact Section */
+        .contact {
+            max-width: 600px;
+            margin: 0 auto 100px;
+            text-align: center;
+        }
+
+        .contact-title {
+            font-size: clamp(40px, 5vw, 60px);
+            margin: 0 0 20px;
+            color: var(--lightest-slate);
+        }
+
+        .contact-description {
+            color: var(--slate);
+            font-size: var(--fz-xl);
+            line-height: 1.5;
+            margin-bottom: 50px;
+        }
+
+        .contact-button {
+            color: var(--green);
+            background-color: transparent;
+            border: 1px solid var(--green);
+            border-radius: var(--border-radius);
+            padding: 1.25rem 1.75rem;
+            font-size: var(--fz-sm);
+            font-family: var(--font-sans);
+            line-height: 1;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .contact-button:hover {
+            background-color: var(--green-tint);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        .footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: auto;
+            min-height: 70px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: none;
+        }
+
+        .footer-text {
+            color: var(--light-slate);
+            font-family: var(--font-sans);
+            font-size: var(--fz-xs);
+            line-height: 1;
+        }
+
+        .footer-text a {
+            padding: 10px;
+            color: var(--light-slate);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-text a:hover {
+            color: var(--green);
+        }
+
+        /* Scroll Reveal Animation */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1080px) {
+            .section-content,
+            .hero-content {
+                padding: 0px 100px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                padding: 0px 25px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-content,
+            .hero-content {
+                padding: 0px 25px;
+            }
+
+            .hero {
+                min-height: unset;
+                height: unset;
+                padding-top: var(--nav-height);
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 50px 0;
+            }
+
+            .section {
+                padding: 80px 0;
+            }
+
+            .section-header::after {
+                width: 100px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-name,
+            .hero-big-heading {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <a href="/" class="nav-logo" aria-label="home">M</a>
+        <ul class="nav-links">
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#experience" class="nav-link">Experience</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <a href="#contact" class="nav-resume">Resume</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <p class="hero-greeting fade-in-section">안녕하세요, 제 이름은</p>
+                <h1 class="hero-name fade-in-section">김동우입니다.</h1>
+                <h2 class="hero-big-heading fade-in-section">사용자를 생각하는 개발자입니다.</h2>
+                <div class="hero-description fade-in-section">
+                    <p>
+                        소프트웨어 개발자로 일용직에 참여하고 있는 신입 개발자입니다. 
+                        빠르게 변화하는 IT 세계에서 새로운 기술을 학습하고 적용하는 것에 대한 열정이 있으며, 
+                        특히 사용자 경험을 개선하는 기술을 찾는 것을 좋아합니다.
+                    </p>
+                </div>
+                <a href="#contact" class="hero-button fade-in-section">연락하기</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section" id="about">
+            <div class="section-content">
+                <h2 class="section-header">
+                    <span class="section-title">About Me</span>
+                </h2>
+                <div class="about-content">
+                    <div class="about-text fade-in-section">
+                        <p>
+                            안녕하세요. 소프트웨어 개발자로 일용직에 참여하고 있는 신입 개발자 김동우입니다.
+                            대학교에서 컴퓨터공학을 전공하며 프로그래밍의 기초를 쌓았고, 졸업 후 2년간 스타트업에서 웹개발 업무를 담당했습니다.
+                        </p>
+                        <p>
+                            빠르게 변화하는 IT 세계에서 새로운 기술을 학습하고 적용하는 것에 대한 열정이 있으며, 
+                            특히 사용자 경험을 개선하는 기술을 찾는 것을 좋아합니다.
+                        </p>
+                        <p>
+                            제 개발 철학은 <a href="#about">"기술은 사람을 위해 존재한다"</a>입니다. 
+                            업무나 기술로써의 코드도 결국 제 사용자에게 도움이 되는지가 중요하다고 생각합니다. 
+                            사용자를 편리하게 하고 효율적으로 업무를 처리할 수 있도록 도와주는 것이 개발자의 사명이라 믿습니다.
+                        </p>
+                    </div>
+                    <div class="fade-in-section">
+                        <p style="color: var(--lightest-slate); margin-bottom: 20px;">주요 기술 스택:</p>
+                        <ul class="skills-list">
+                            <li>JavaScript (ES6+)</li>
+                            <li>React & React Native</li>
+                            <li>Node.js</li>
+                            <li>TypeScript</li>
+                            <li>API 설계</li>
+                            <li>프로젝트 관리</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="section" id="experience">
+            <div class="section-content">
+                <h2 class="section-header">
+                    <span class="section-title">Where I've Worked</span>
+                </h2>
+                <div class="experience-tabs" role="tablist">
+                    <button class="experience-tab-button active" role="tab" onclick="showExperience(0)">해커톤</button>
+                    <button class="experience-tab-button" role="tab" onclick="showExperience(1)">멘토링</button>
+                </div>
+                <div class="experience-panel active" role="tabpanel">
+                    <h3 class="experience-title">
+                        지역권 기반 서비스 개발
+                        <span class="experience-company">@ 교내 해커톤</span>
+                    </h3>
+                    <p class="experience-range">대학교 3학년</p>
+                    <div class="experience-description">
+                        <ul>
+                            <li>교내 해커톤에서 "지역권 기반 서비스"를 개발하여 우수상을 수상했습니다.</li>
+                            <li>팀장을 맡아 5명의 팀원과 함께 48시간 안에 React Native로 모바일 앱을 완성했습니다.</li>
+                            <li>백엔드 API 설계부터 프론트엔드 구현까지의 전 과정을 참여하면서 풀스택 개발 경험을 쌓을 수 있었습니다.</li>
+                            <li>짧은 시간 안에 팀원들의 강점을 파악하고 업무를 효율적으로 분배하는 리더십을 발휘했습니다.</li>
+                        </ul>
+                    </div>
+                    <ul class="experience-tech-list">
+                        <li>React Native</li>
+                        <li>API 설계</li>
+                        <li>프로젝트 관리</li>
+                        <li>팀 리더십</li>
+                    </ul>
+                </div>
+                <div class="experience-panel" role="tabpanel">
+                    <h3 class="experience-title">
+                        프로그래밍 멘토링
+                        <span class="experience-company">@ 컴퓨터공학과 학회</span>
+                    </h3>
+                    <p class="experience-range">대학교 4학년</p>
+                    <div class="experience-description">
+                        <ul>
+                            <li>대학교 4학년 동안 컴퓨터공학과 학회에서 활동하며 후배들에게 프로그래밍을 가르치는 멘토링을 진행했습니다.</li>
+                            <li>복잡한 개념을 쉽게 설명하는 능력을 기를 수 있었습니다.</li>
+                            <li>현재 이 경험을 바탕으로 코드 리뷰나 기술 공유 세션에 적극적으로 참여하고 있습니다.</li>
+                        </ul>
+                    </div>
+                    <ul class="experience-tech-list">
+                        <li>멘토링</li>
+                        <li>교육</li>
+                        <li>기술 공유</li>
+                        <li>코드 리뷰</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="section" id="projects">
+            <div class="section-content">
+                <h2 class="section-header">
+                    <span class="section-title">Some Things I've Built</span>
+                </h2>
+                <div class="projects-grid">
+                    <div class="project-card fade-in-section">
+                        <div class="project-inner">
+                            <div class="project-top">
+                                <div class="project-folder">
+                                    <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                                    </svg>
+                                </div>
+                                <div class="project-links">
+                                    <a href="#" class="project-link" aria-label="External Link">
+                                        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+                                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                            <polyline points="15 3 21 3 21 9"></polyline>
+                                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                            <h3 class="project-title">지역권 기반 서비스</h3>
+                            <div class="project-description">
+                                React Native를 활용한 모바일 앱 개발 프로젝트입니다. 
+                                백엔드 API 설계부터 프론트엔드 구현까지 전 과정을 담당했습니다.
+                            </div>
+                            <ul class="project-tech-list">
+                                <li>React Native</li>
+                                <li>Node.js</li>
+                                <li>API</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section contact" id="contact">
+            <h2 class="contact-title fade-in-section">입사 후 포부</h2>
+            <div class="contact-description fade-in-section">
+                <p><strong>단기 목표:</strong> 입사 후에는 먼저 귀사의 개발 문화와 코딩 컨벤션에 빠르게 적응하여 팀의 일원으로서 기여하겠습니다.</p>
+                <p style="margin-top: 20px;"><strong>중기 목표:</strong> 맡은 업무를 성실히 수행하면서 귀사의 비즈니스 모델에 대한 이해를 높이고, 기존 팀원들과의 협업을 통해 개발 역량을 향상시키겠습니다.</p>
+                <p style="margin-top: 20px;"><strong>장기 목표:</strong> 중장기적으로는 기술 리더로 성장하여 주니어 개발자들을 멘토링하고, 새로운 기술 도입과 개발 프로세스 개선에 기여하고 싶습니다. 특히 클라우드 기술이나 마이크로서비스 아키텍처에 대한 전문성을 쌓아 회사의 기술적 성장과 발전에 기여하겠습니다.</p>
+                <p style="margin-top: 20px;"><strong>궁극적 목표:</strong> 궁극적으로는 귀사와 함께 성장하여 IT 업계에서 인정받는 개발자가 되고, 사용자에게 진정한 가치를 제공하는 혁신적인 서비스 개발에 핵심적인 역할을 담당하고 싶습니다.</p>
+            </div>
+            <a href="mailto:contact@example.com" class="contact-button fade-in-section">연락하기</a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links"></div>
+        <div class="footer-text">
+            <a href="https://github.com" target="_blank" rel="noreferrer">Built by 김동우</a>
+        </div>
+    </footer>
+
+    <script>
+        // Nav scroll effect
+        const nav = document.getElementById('nav');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+            lastScroll = currentScroll;
+        });
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('.section, .hero');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function updateActiveNav() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+
+        // Smooth scroll for nav links
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Experience tabs
+        function showExperience(index) {
+            const panels = document.querySelectorAll('.experience-panel');
+            const buttons = document.querySelectorAll('.experience-tab-button');
+            
+            panels.forEach(panel => panel.classList.remove('active'));
+            buttons.forEach(button => button.classList.remove('active'));
+            
+            panels[index].classList.add('active');
+            buttons[index].classList.add('active');
+        }
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Initialize
+        window.addEventListener('load', () => {
+            updateActiveNav();
+        });
+    </script>
+</body>
+</html>
